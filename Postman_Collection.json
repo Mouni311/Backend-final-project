@@ -1,0 +1,371 @@
+{
+	"info": {
+		"name": "Remote Worker Check-in Tracking System",
+		"description": "API endpoints for Remote Worker Check-in Tracking System",
+		"schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+	},
+	"item": [
+		{
+			"name": "Employee Management",
+			"item": [
+				{
+					"name": "Create Employee",
+					"request": {
+						"method": "POST",
+						"header": [
+							{
+								"key": "Content-Type",
+								"value": "application/json"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n    \"empCode\": \"EMP001\",\n    \"name\": \"John Doe\",\n    \"email\": \"john.doe@example.com\",\n    \"department\": \"Engineering\"\n}"
+						},
+						"url": {
+							"raw": "http://localhost:8081/employees",
+							"protocol": "http",
+							"host": ["localhost"],
+							"port": "8081",
+							"path": ["employees"]
+						}
+					}
+				},
+				{
+					"name": "Get All Employees",
+					"request": {
+						"method": "GET",
+						"url": {
+							"raw": "http://localhost:8081/employees",
+							"protocol": "http",
+							"host": ["localhost"],
+							"port": "8081",
+							"path": ["employees"]
+						}
+					}
+				},
+				{
+					"name": "Get Employee by ID",
+					"request": {
+						"method": "GET",
+						"url": {
+							"raw": "http://localhost:8081/employees/:id",
+							"protocol": "http",
+							"host": ["localhost"],
+							"port": "8081",
+							"path": ["employees", ":id"],
+							"variable": [
+								{
+									"key": "id",
+									"value": "1"
+								}
+							]
+						}
+					}
+				},
+				{
+					"name": "Update Employee",
+					"request": {
+						"method": "PUT",
+						"header": [
+							{
+								"key": "Content-Type",
+								"value": "application/json"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n    \"empCode\": \"EMP001\",\n    \"name\": \"John Doe Updated\",\n    \"email\": \"john.doe.updated@example.com\",\n    \"department\": \"Engineering\"\n}"
+						},
+						"url": {
+							"raw": "http://localhost:8081/employees/:id",
+							"protocol": "http",
+							"host": ["localhost"],
+							"port": "8081",
+							"path": ["employees", ":id"],
+							"variable": [
+								{
+									"key": "id",
+									"value": "1"
+								}
+							]
+						}
+					}
+				}
+			]
+		},
+		{
+			"name": "Admin User Management",
+			"item": [
+				{
+					"name": "Create Admin User",
+					"request": {
+						"method": "POST",
+						"header": [
+							{
+								"key": "Content-Type",
+								"value": "application/json"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n    \"username\": \"admin\",\n    \"password\": \"admin123\"\n}"
+						},
+						"url": {
+							"raw": "http://localhost:8081/admin/create",
+							"protocol": "http",
+							"host": ["localhost"],
+							"port": "8081",
+							"path": ["admin", "create"]
+						}
+					}
+				},
+				{
+					"name": "Get All Admin Users",
+					"request": {
+						"method": "GET",
+						"url": {
+							"raw": "http://localhost:8081/admin",
+							"protocol": "http",
+							"host": ["localhost"],
+							"port": "8081",
+							"path": ["admin"]
+						}
+					}
+				},
+				{
+					"name": "Get Admin User by ID",
+					"request": {
+						"method": "GET",
+						"url": {
+							"raw": "http://localhost:8081/admin/:id",
+							"protocol": "http",
+							"host": ["localhost"],
+							"port": "8081",
+							"path": ["admin", ":id"],
+							"variable": [
+								{
+									"key": "id",
+									"value": "1"
+								}
+							]
+						}
+					}
+				},
+				{
+					"name": "Update Admin User",
+					"request": {
+						"method": "PUT",
+						"header": [
+							{
+								"key": "Content-Type",
+								"value": "application/json"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n    \"username\": \"admin_updated\",\n    \"password\": \"newpassword123\"\n}"
+						},
+						"url": {
+							"raw": "http://localhost:8081/admin/:id",
+							"protocol": "http",
+							"host": ["localhost"],
+							"port": "8081",
+							"path": ["admin", ":id"],
+							"variable": [
+								{
+									"key": "id",
+									"value": "1"
+								}
+							]
+						}
+					}
+				}
+			]
+		},
+		{
+			"name": "Attendance Log",
+			"item": [
+				{
+					"name": "Create Attendance Log",
+					"request": {
+						"method": "POST",
+						"header": [
+							{
+								"key": "Content-Type",
+								"value": "application/json"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n    \"employeeCode\": \"EMP001\",\n    \"date\": \"2024-01-15\",\n    \"checkInTime\": \"09:00:00\",\n    \"checkOutTime\": \"17:30:00\"\n}"
+						},
+						"url": {
+							"raw": "http://localhost:8081/attendancelogs",
+							"protocol": "http",
+							"host": ["localhost"],
+							"port": "8081",
+							"path": ["attendancelogs"]
+						}
+					}
+				},
+				{
+					"name": "Get All Attendance Logs",
+					"request": {
+						"method": "GET",
+						"url": {
+							"raw": "http://localhost:8081/attendancelogs",
+							"protocol": "http",
+							"host": ["localhost"],
+							"port": "8081",
+							"path": ["attendancelogs"]
+						}
+					}
+				},
+				{
+					"name": "Update Attendance Log",
+					"request": {
+						"method": "PUT",
+						"header": [
+							{
+								"key": "Content-Type",
+								"value": "application/json"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n    \"employeeCode\": \"EMP001\",\n    \"date\": \"2024-01-15\",\n    \"checkInTime\": \"09:15:00\",\n    \"checkOutTime\": \"17:45:00\"\n}"
+						},
+						"url": {
+							"raw": "http://localhost:8081/attendancelogs/:id",
+							"protocol": "http",
+							"host": ["localhost"],
+							"port": "8081",
+							"path": ["attendancelogs", ":id"],
+							"variable": [
+								{
+									"key": "id",
+									"value": "1"
+								}
+							]
+						}
+					}
+				}
+			]
+		},
+		{
+			"name": "Daily Attendance Summary",
+			"item": [
+				{
+					"name": "Create Daily Summary",
+					"request": {
+						"method": "POST",
+						"header": [
+							{
+								"key": "Content-Type",
+								"value": "application/json"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n    \"employeeCode\": \"EMP001\",\n    \"date\": \"2024-01-15\"\n}"
+						},
+						"url": {
+							"raw": "http://localhost:8081/daily-summary/create",
+							"protocol": "http",
+							"host": ["localhost"],
+							"port": "8081",
+							"path": ["daily-summary", "create"]
+						}
+					}
+				},
+				{
+					"name": "Get Summary by Employee ID (Paginated)",
+					"request": {
+						"method": "GET",
+						"url": {
+							"raw": "http://localhost:8081/daily-summary/employee/:id?page=0&size=10",
+							"protocol": "http",
+							"host": ["localhost"],
+							"port": "8081",
+							"path": ["daily-summary", "employee", ":id"],
+							"query": [
+								{
+									"key": "page",
+									"value": "0"
+								},
+								{
+									"key": "size",
+									"value": "10"
+								}
+							],
+							"variable": [
+								{
+									"key": "id",
+									"value": "1"
+								}
+							]
+						}
+					}
+				},
+				{
+					"name": "Get Summary by Employee Code and Date Range (Paginated)",
+					"request": {
+						"method": "GET",
+						"url": {
+							"raw": "http://localhost:8081/daily-summary/employee/code/:code?startDate=2024-01-01&endDate=2024-01-31&page=0&size=10",
+							"protocol": "http",
+							"host": ["localhost"],
+							"port": "8081",
+							"path": ["daily-summary", "employee", "code", ":code"],
+							"query": [
+								{
+									"key": "startDate",
+									"value": "2024-01-01"
+								},
+								{
+									"key": "endDate",
+									"value": "2024-01-31"
+								},
+								{
+									"key": "page",
+									"value": "0"
+								},
+								{
+									"key": "size",
+									"value": "10"
+								}
+							],
+							"variable": [
+								{
+									"key": "code",
+									"value": "EMP001"
+								}
+							]
+						}
+					}
+				}
+			]
+		},
+		{
+			"name": "Login",
+			"item": [
+				{
+					"name": "Get Login Page (HTML)",
+					"request": {
+						"method": "GET",
+						"url": {
+							"raw": "http://localhost:8081/Login",
+							"protocol": "http",
+							"host": ["localhost"],
+							"port": "8081",
+							"path": ["Login"]
+						}
+					}
+				}
+			]
+		}
+	]
+}
+
+
